@@ -90,6 +90,27 @@ for MODE in native windows; do
   run_hook quality-gate.sh '' >/dev/null
   if [ -f "$REPO/gate-ran.txt" ]; then ok "[$MODE] quality-gate runs the enabled track's command"
   else bad "[$MODE] quality-gate skipped the enabled backend track"; fi
+
+  # Two enabled tracks that share a typecheck command: `all` runs it once and still runs
+  # the test command that differs (backend: tc, t; frontend: skipped tc, then t2).
+  cp "$REPO/.claude/factory/project.json" "$WORK/project.orig.json"
+  cat > "$REPO/.claude/factory/project.json" <<'EOF'
+{
+  "artifactsDir": ".claude/factory",
+  "tracks": {
+    "backend":  { "enabled": true, "dirs": ["src"],
+                  "commands": { "typecheck": "echo tc >> gate-count.txt", "test": "echo t >> gate-count.txt" } },
+    "frontend": { "enabled": true, "dirs": ["web"],
+                  "commands": { "typecheck": "echo tc >> gate-count.txt", "test": "echo t2 >> gate-count.txt" } }
+  }
+}
+EOF
+  rm -f "$REPO/gate-count.txt"
+  got="$(run_hook quality-gate.sh '')"
+  lines="$(tr -d ' \r' < "$REPO/gate-count.txt" 2>/dev/null | tr '\n' ',')"
+  if [ "$got" = 0 ] && [ "$lines" = "tc,t,t2," ]; then ok "[$MODE] quality-gate runs an identical command once"
+  else bad "[$MODE] quality-gate dedupe: exit $got, ran '$lines', want tc,t,t2,"; fi
+  cp "$WORK/project.orig.json" "$REPO/.claude/factory/project.json"
 done
 
 # Case: NTFS ignores it, Linux does not. Each platform keeps its own rule.

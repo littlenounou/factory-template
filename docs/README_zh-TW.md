@@ -52,7 +52,10 @@
    底下的四份伴隨文件是以 pointer 觸達、不匯入的，請勿把它們列入 `@import`。
 2. 在 repo 內開啟 Claude Code 並執行 `/feat-init`（偵測技術堆疊或詢問你；寫出
    `project.json`，含 `docsDir`；**不會**產生任何程式碼骨架）。
-3. 確認產出的清單檔。
+3. 確認產出的清單檔。有兩個選用欄位不會自動寫入：`baseBranch` 是 `/feat-validate` 比對差異的
+   分支（預設：有 `develop` 就用它，否則用 `main`）；`docsTest` 是從 repo 根目錄執行、用來檢查
+   使用者文件的指令（例如釘住文件用字的測試）：`/feat-docs` 在 doc-writer 之後執行它，未設定
+   則略過。
 
 ## 跑一個功能
 ```

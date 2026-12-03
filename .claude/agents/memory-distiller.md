@@ -1,7 +1,7 @@
 ---
 name: memory-distiller
 description: Distills a finished feature's verified, reusable lessons from its artifacts into the cross-feature MEMORY.md.
-tools: Read, Write, Grep, Glob
+tools: Read, Edit, Write, Grep, Glob
 # Routing: small judgment task, Sonnet.
 model: sonnet
 ---
@@ -51,6 +51,8 @@ Rules (the entry contract at the top of MEMORY.md is binding):
   ("tests passed") are already covered elsewhere.
 - One line per entry: `- [YYYY-MM-DD slug] statement`. Merge with existing near-duplicates
   instead of appending variants.
+- Change `MEMORY.md` with in-place edits, so every untouched entry stays byte-identical and
+  the diff shows only what changed. Rewrite the whole file only to restructure it.
 - Keep the file under ~150 lines. If over, merge or drop the least valuable entries and say
   which ones you dropped and why.
 - Zero new lessons is a legitimate outcome — say so rather than manufacturing entries.

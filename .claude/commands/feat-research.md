@@ -5,7 +5,9 @@ argument-hint: <slug>
 Research step for feature `$1`.
 
 1. Set the active phase: write `docs $1` to `.claude/factory/.active`.
-2. Memory layer: if `<artifactsDir>/MEMORY.md` exists, read it first. Copy the entries
+2. Memory layer: if `<artifactsDir>/MEMORY.md` exists, read it first, with one Read call for
+   that file alone (a `cat` that combines it with other files overflows the tool output and
+   costs a second read). Copy the entries
    relevant to this feature into a **Prior knowledge** section at the top of `research.md`
    (cite each as `[date slug]`), and use them to direct the exploration. Treat them as leads
    to verify against the current code, not as facts — the codebase may have moved on.

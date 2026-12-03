@@ -40,7 +40,7 @@ skip the map and use `/feat-new`.
 /feat-new <slug> "description"  → idea.md
 /feat-research <slug>           → research.md (reads MEMORY.md first as Prior knowledge)
 /feat-grill <slug>              → decisions.md  ⏸ round-by-round interview (gates /feat-story)
-/feat-story <slug>              → story.md      ⏸ human approval before continuing
+/feat-story <slug>              → story.md      ⏸ human approval (check each criterion's [T]/[M]/[D] tag)
 /feat-spec <slug>               → brief.md      ⏸ human approval before continuing
 /feat-backend <slug>            → code + backend-summary.md (only if track enabled)
 /feat-frontend <slug>           → UI (consumes the contract; reports gaps, never invents endpoints)
@@ -52,7 +52,7 @@ skip the map and use `/feat-new`.
   at the cap → blocked → distill → human handles → /feat-unblock (resets retries)
 
 /feat-unblock <slug>            → after `blocked`: human-authorized resume (resets retries)
-/feat-docs <slug>               → user docs: README + docsDir guides (EN → zh-TW, Mermaid)
+/feat-docs <slug>               → user docs: README + docsDir guides (EN → zh-TW, Mermaid); runs docsTest if set
 /feat-distill <slug>            → closing step: bank lessons into MEMORY.md (distill failures too);
                                   mechanical lessons come back as proposed lint/hook checks for you to add
 /feat-status <slug>             → check progress any time (a feature or an epic)

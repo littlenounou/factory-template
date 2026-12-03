@@ -1,3 +1,163 @@
+# v1.2.0 (2026-12-03)
+
+Minor release. The dated entries between this heading and `# v1.1.2` are part of it.
+No breaking changes: reinstall over v1.1.2 with the installer (it keeps the repo's
+`MEMORY.md` and the non-`hooks` keys of `settings.json`).
+
+## What's new
+Three batches from eight `/feat-retro` reports of two production repos (#72, #73, #74).
+- **Fewer repeated runs** (#72): under `all`, `quality-gate.sh` runs a shared command once;
+  the validator receives the change set and diff from the orchestrator instead of
+  searching for it; `MEMORY.md` is read whole only by the steps that need it, and the
+  distiller edits it in place. The optional `project.json` field `baseBranch` names the
+  diff base.
+- **`/feat-ship` converges on every story** (#73): acceptance criteria are tagged `[T]`
+  (automated test, the default), `[M]` (human-run) or `[D]` (docs-owned).
+  `verification.md` records `PENDING-HUMAN` and `DEFERRED-TO-DOCS` for the last two, and
+  the goal accepts them; only the approved story's tag assigns them. `/feat-docs` runs the
+  optional `docsTest` command and closes the `[D]` rows. `/feat-ship` waits for
+  `Goal set:` before it starts.
+- **Edits go through the scope hook** (#74): builders and the test-verifier change repo
+  files with Edit and Write, and list any bulk Bash transform in their report.
+
+## Upgrade notes
+- Stories written before this release have untagged criteria; the verifier reads each as
+  `[T]`, so nothing changes for them.
+- Optional `project.json` fields: `baseBranch` (default: `develop`, else `main`) and
+  `docsTest` (a command run from the repo root that checks the user docs; unset skips it).
+- A repo that lists one command for both tracks now sees the second run skipped.
+- Known limit: `/feat-ship <slug> <note>` can mis-read the slug. The run asks which feature
+  when `$1` has no folder.
+
+## Requirements
+Unchanged: Claude Code 2.1.295 or later; `bash` and `jq` on PATH.
+
+# Retro batch 3: builders and verifier use Edit/Write for repo files (2026-12-03)
+
+Issue #74
+
+Last of three batches from the same eight `/feat-retro` reports (#72, #73, #74).
+
+## Modified
+- `.claude/agents/backend-builder.md`, `frontend-builder.md`, `test-verifier.md`: one line
+  stating that repo files change through Edit and Write, Bash runs builds, tests and git,
+  and a mechanical bulk transform may use Bash and is listed in the report.
+- `.claude/factory/CLAUDE-rationale.md`: the reasoning.
+
+## Decisions (grilled with the maintainer)
+- **Wording, not a tool-list change.** The agents need `Bash`, and the scope hook only sees
+  `Edit` and `Write`; the line steers routine edits to the tools the hook checks.
+- Bulk transforms stay allowed and are reported, so the human can see them.
+
+## Upgrade notes
+- None. Copy the three agent files.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch.
+
+# Retro batch 2: /feat-ship converges on human-run and docs-owned criteria, /feat-docs runs the docs test (2026-12-03)
+
+Issue #73
+
+Second of three batches from the same eight `/feat-retro` reports (#72, #73, #74). Five of
+them recorded `/feat-ship` stalling or being refused on a story that has a criterion no
+agent can run, or one the docs step owns; several recorded a docs test going red unseen.
+
+## Modified
+- `.claude/agents/story-writer.md`: each acceptance criterion is tagged `[T]` (automated
+  test, the default), `[M]` (human-run check) or `[D]` (part of the user-facing docs).
+  `feat-story.md` asks the human to check the tags at the ⏸ gate.
+- `.claude/agents/test-verifier.md`, `.claude/commands/feat-verify.md`: `verification.md`
+  records `PASS` or `FAIL` for `[T]` criteria, `PENDING-HUMAN` for `[M]` and
+  `DEFERRED-TO-DOCS` for `[D]`. Only the story's tag assigns those two states.
+- `.claude/agents/validator.md`: those two rows are open by design and reported under ❓;
+  either state on a `[T]` criterion is a 🟠 finding.
+- `.claude/commands/feat-ship.md`: goal condition (1) accepts `PENDING-HUMAN` and
+  `DEFERRED-TO-DOCS` as story.md tags them, with no `FAIL`. Step 2 starts only after the
+  transcript shows `Goal set:`. Words after the slug are a note; a `$1` with no folder makes
+  the run ask which feature. The close-out lists the `PENDING-HUMAN` criteria.
+- `.claude/commands/feat-docs.md`: after the doc-writer, the orchestrator runs `docsTest`
+  (a red result goes back to the doc-writer once) and closes the `[D]` rows in
+  `verification.md` with evidence.
+- `README.md`, `docs/README_zh-TW.md`, both training pages, both cheatsheets and
+  `CLAUDE-rationale.md` describe the tags, the goal and the docs step.
+
+## Added
+- Optional `project.json` field `docsTest`: a command run from the repo root that checks the
+  user docs. Unset means `/feat-docs` prints `docs test: (none configured, skipped)`.
+  `/feat-init` does not write it and `project.example.json` is unchanged.
+
+## Decisions (grilled with the maintainer)
+- **Only the approved story assigns `PENDING-HUMAN` and `DEFERRED-TO-DOCS`.** A builder or
+  verifier cannot close the goal by relabelling a criterion.
+- **`docsTest` is a new optional field.** The track's full test command was rejected as too
+  slow, and doing nothing leaves docs tests red until the next gate.
+- **The vocabulary lands together** with the goal condition, so the story, the verification
+  record and the goal agree.
+- Not changed: the doc-writer keeps its toolset (no shell). Whether the slug expansion bug
+  seen in one report comes from the command parser is unconfirmed; the note rule and the
+  missing-folder check handle it either way.
+
+## Upgrade notes
+- Stories written before this change have untagged criteria; the verifier reads an untagged
+  criterion as `[T]`, so nothing changes for them.
+- A repo with docs tests sets `"docsTest": "<command>"` in `project.json`.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch, including the EN/zh-TW structure check.
+
+# Retro batch 1: one gate run per shared command, narrower MEMORY reads, validator sees the diff (2026-12-03)
+
+Issue #72
+
+Eight `/feat-retro` reports from two production repos (a C#/MSBuild repo and a
+TypeScript/vitest repo) kept finding the same four costs, and none of the earlier reports'
+candidates had been applied. This is the first of three batches (#72, #73, #74).
+
+## Modified
+- `.claude/hooks/quality-gate.sh`: under `all`, a phase and command pair that an earlier
+  track already ran is not run again; the gate prints `(same command as an earlier track,
+  not run again)`. Matching is on the exact command string; no bash 4 features are used.
+- `.claude/commands/feat-validate.md`: the orchestrator pastes `git status --short` and
+  `git diff --stat <base>` into the validator's prompt (a re-validation adds the diff of
+  the files the previous report cited, when it is under about 500 lines). `<base>` is the
+  merge-base with `baseBranch` from `project.json`, else `develop`, else `main`, else
+  `HEAD`. `.claude/agents/validator.md` says what it receives. The validator stays
+  shell-free.
+- `.claude/factory/CONVENTIONS.md`: the `MEMORY.md` invariant names its readers
+  (`/feat-research`, the validator, `/feat-grill`, `/feat-epic`, `/feat-sweep`, the
+  distiller); every other step takes its lessons from `research.md`'s Prior knowledge.
+  `feat-research.md` reads the file in one Read call of its own; `validator.md` finds its
+  two sections by heading and reads only those line ranges.
+- `.claude/agents/memory-distiller.md`, `spec-writer.md`, `story-writer.md`: `Edit` added
+  to `tools`. The distiller changes `MEMORY.md` with in-place edits and rewrites it whole
+  only to restructure.
+- `README.md`, `docs/README_zh-TW.md`, `docs/factory-training_en.html`,
+  `docs/factory-training_zh-TW.html`: the optional `baseBranch` field, the validate stage,
+  the hooks row and the memory-layer row. `CLAUDE-rationale.md`: why, in "Routing,
+  refusals, memory and convergence".
+
+## Added
+- `tests/hooks-smoke.sh`: a case where two enabled tracks share a typecheck command; the
+  gate runs it once and still runs the test command that differs (native and simulated
+  Git Bash). The case fails against the old `quality-gate.sh`.
+
+## Decisions (grilled with the maintainer)
+- **The validator keeps its read-only tools.** Independence is the point; the orchestrator
+  supplies the diff instead of giving the validator a shell.
+- **`MEMORY.md` is not split by subsystem** in this change; only the read rules change.
+- **`baseBranch` is optional.** Absent means auto-detect; `/feat-init` does not write it.
+
+## Upgrade notes
+- Reinstall with the installer. `project.json` needs no change; a repo whose base branch
+  is neither `develop` nor `main` adds `"baseBranch": "<name>"`.
+- A repo that lists the same command for both tracks now sees the second run skipped. A
+  repo whose tracks differ only slightly (for example a test command that also covers the
+  other track's project) still runs both; fix those in `project.json`.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch, including the EN/zh-TW structure check.
+
 # v1.1.2 (2026-11-19)
 
 Patch release. The dated entries between this heading and `# v1.1.1` are part of it.

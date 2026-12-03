@@ -206,6 +206,47 @@ was dropped.
   the conversation); it carries its own turn cap (`/goal` has no hard iteration limit);
   and it names `blocked`, `blocked-classifier` and ⛔ as goal-cannot-be-met, so a refusal
   or a capped loop ends loudly. `loopMaxRetries` stays the binding stop.
+- **Retro-driven efficiency pass, batch 1 (2026-12).** Eight `/feat-retro` reports from two
+  production repos showed the same costs recurring, and none of their candidates had been
+  applied between runs.
+  - `quality-gate.sh` runs a phase and command pair once per invocation. Tracks that share
+    a build file (one solution, one `package.json`) otherwise repeat the same typecheck,
+    lint and suite under `all`. Matching is on the exact command string, so overlapping but
+    different commands still run, and the skip notice keeps the gate output honest.
+  - The validator keeps its read-only toolset: its value is a different context, and a
+    shell would let it grade by re-running the builders' own commands. The orchestrator
+    pastes the change set (`git status --short`, `git diff --stat <base>`) instead, so the
+    Scope check rests on the real file list, not on the builder's account of it. A repo
+    on neither `develop` nor `main` sets `baseBranch` in `project.json`.
+  - `CONVENTIONS.md` names the readers of `MEMORY.md`. Step agents that read it whole
+    repeated what `/feat-research` had already selected into Prior knowledge, and the cost
+    grows with the file (about 150 to 360 KB per feature in the reports). A split by
+    subsystem was left out: it touches seven command and agent files and the distiller's
+    write target.
+  - The distiller, spec-writer and story-writer gain `Edit`. A whole-file rewrite of
+    `MEMORY.md` forced the orchestrator to diff it by hand to prove no entry was lost.
+- **Retro-driven efficiency pass, batch 2 (2026-12).** `/feat-ship` could not converge on a
+  story with a criterion no agent can run (a run in the real environment) or one the docs
+  step owns, because the printed goal required every criterion to pass. Five of the eight
+  reports saw it; each cost a refused goal and a second full gate, or dozens of stop-hook
+  re-prompts.
+  - The story tags each criterion `[T]`, `[M]` or `[D]`. The tag is set in the story, which
+    a human approves at the ⏸ gate, and only the tag can make a row `PENDING-HUMAN` or
+    `DEFERRED-TO-DOCS`. A builder or verifier therefore cannot close the goal by relabelling
+    a criterion it failed to meet (Rule 7), and either state on a `[T]` row is a 🟠 finding.
+  - `/feat-docs` closes the `[D]` rows after the doc-writer, which has no shell by design
+    (scope `userdocs`). The orchestrator runs the optional `docsTest`, because a docs test
+    that pins prose is how a wording change fails a gate. It is a manifest field and not the
+    track's test command: the full suite takes minutes, and the pinning tests are a small
+    subset.
+  - A goal line pasted as text is not a set goal, so step 2 waits for `Goal set:`. Words
+    after the slug are a note to the run.
+- **Retro-driven efficiency pass, batch 3 (2026-12).** Builders and the verifier hold `Bash`
+  for builds, tests and git. In the reports, some edits reached repo files through Bash
+  (`sed -i`, heredocs), which skips the scope hook that watches `Edit` and `Write`. Each
+  agent now states the split once in positive form. A tool-list change was rejected: the
+  agents need `Bash`, and a bulk transform is sometimes the right tool, so it stays allowed
+  and is listed in the report where the human reads it.
 - **References.** Motivated by 0xCodez's self-improving-agent thread
   (https://x.com/0xCodez/status/2065089060104720776) and its BlockTempo zh-TW translation
   (https://www.blocktempo.com/self-improving-agent-fable-5-2/). Inspiration, not
