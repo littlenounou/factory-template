@@ -1,7 +1,7 @@
 ---
 name: spec-writer
 description: Converts an APPROVED user story into a concrete technical brief — data model, API, frontend, tests, risks, and which tracks (backend/frontend) are affected. Runs after the story checkpoint, before building.
-tools: Read, Grep, Glob, Write
+tools: Read, Edit, Grep, Glob, Write
 # Routing: spec authoring, runs on Sonnet; the orchestrating session keeps its own model (chosen with /model).
 model: sonnet
 ---

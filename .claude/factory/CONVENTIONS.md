@@ -45,8 +45,10 @@ next step reads it: files on disk are the only hand-off between contexts.
   `rm .claude/factory/.active` means leaving factory mode.
 - Hooks stay on: `disableAllHooks` turns off scope enforcement and `/goal` alike. Hooks
   need `jq`; without it they fail safe (allow) and say so.
-- `<artifactsDir>/MEMORY.md` has one writer, `/feat-distill`. Every other step reads it as
-  leads to verify.
+- `<artifactsDir>/MEMORY.md` has one writer, `/feat-distill`. Its readers take it as leads
+  to verify: `/feat-research` (whole), the validator (General rules and `check pending`
+  entries), `/feat-grill`, `/feat-epic`, `/feat-sweep` and the distiller. Every other step
+  takes its lessons from the Prior knowledge section of `research.md`.
 - Epics and features share one slug namespace; `epics` is reserved.
 
 ## Evidence & redaction

@@ -1,3 +1,55 @@
+# Retro batch 1: one gate run per shared command, narrower MEMORY reads, validator sees the diff (2026-12-03)
+
+Issue #72
+
+Eight `/feat-retro` reports from two production repos (a C#/MSBuild repo and a
+TypeScript/vitest repo) kept finding the same four costs, and none of the earlier reports'
+candidates had been applied. This is the first of three batches (#72, #73, #74).
+
+## Modified
+- `.claude/hooks/quality-gate.sh`: under `all`, a phase and command pair that an earlier
+  track already ran is not run again; the gate prints `(same command as an earlier track,
+  not run again)`. Matching is on the exact command string; no bash 4 features are used.
+- `.claude/commands/feat-validate.md`: the orchestrator pastes `git status --short` and
+  `git diff --stat <base>` into the validator's prompt (a re-validation adds the diff of
+  the files the previous report cited, when it is under about 500 lines). `<base>` is the
+  merge-base with `baseBranch` from `project.json`, else `develop`, else `main`, else
+  `HEAD`. `.claude/agents/validator.md` says what it receives. The validator stays
+  shell-free.
+- `.claude/factory/CONVENTIONS.md`: the `MEMORY.md` invariant names its readers
+  (`/feat-research`, the validator, `/feat-grill`, `/feat-epic`, `/feat-sweep`, the
+  distiller); every other step takes its lessons from `research.md`'s Prior knowledge.
+  `feat-research.md` reads the file in one Read call of its own; `validator.md` finds its
+  two sections by heading and reads only those line ranges.
+- `.claude/agents/memory-distiller.md`, `spec-writer.md`, `story-writer.md`: `Edit` added
+  to `tools`. The distiller changes `MEMORY.md` with in-place edits and rewrites it whole
+  only to restructure.
+- `README.md`, `docs/README_zh-TW.md`, `docs/factory-training_en.html`,
+  `docs/factory-training_zh-TW.html`: the optional `baseBranch` field, the validate stage,
+  the hooks row and the memory-layer row. `CLAUDE-rationale.md`: why, in "Routing,
+  refusals, memory and convergence".
+
+## Added
+- `tests/hooks-smoke.sh`: a case where two enabled tracks share a typecheck command; the
+  gate runs it once and still runs the test command that differs (native and simulated
+  Git Bash). The case fails against the old `quality-gate.sh`.
+
+## Decisions (grilled with the maintainer)
+- **The validator keeps its read-only tools.** Independence is the point; the orchestrator
+  supplies the diff instead of giving the validator a shell.
+- **`MEMORY.md` is not split by subsystem** in this change; only the read rules change.
+- **`baseBranch` is optional.** Absent means auto-detect; `/feat-init` does not write it.
+
+## Upgrade notes
+- Reinstall with the installer. `project.json` needs no change; a repo whose base branch
+  is neither `develop` nor `main` adds `"baseBranch": "<name>"`.
+- A repo that lists the same command for both tracks now sees the second run skipped. A
+  repo whose tracks differ only slightly (for example a test command that also covers the
+  other track's project) still runs both; fix those in `project.json`.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch, including the EN/zh-TW structure check.
+
 # v1.1.2 (2026-11-19)
 
 Patch release. The dated entries between this heading and `# v1.1.1` are part of it.
