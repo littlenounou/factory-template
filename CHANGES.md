@@ -1,3 +1,37 @@
+# v1.2.0 (2026-12-03)
+
+Minor release. The dated entries between this heading and `# v1.1.2` are part of it.
+No breaking changes: reinstall over v1.1.2 with the installer (it keeps the repo's
+`MEMORY.md` and the non-`hooks` keys of `settings.json`).
+
+## What's new
+Three batches from eight `/feat-retro` reports of two production repos (#72, #73, #74).
+- **Fewer repeated runs** (#72): under `all`, `quality-gate.sh` runs a shared command once;
+  the validator receives the change set and diff from the orchestrator instead of
+  searching for it; `MEMORY.md` is read whole only by the steps that need it, and the
+  distiller edits it in place. The optional `project.json` field `baseBranch` names the
+  diff base.
+- **`/feat-ship` converges on every story** (#73): acceptance criteria are tagged `[T]`
+  (automated test, the default), `[M]` (human-run) or `[D]` (docs-owned).
+  `verification.md` records `PENDING-HUMAN` and `DEFERRED-TO-DOCS` for the last two, and
+  the goal accepts them; only the approved story's tag assigns them. `/feat-docs` runs the
+  optional `docsTest` command and closes the `[D]` rows. `/feat-ship` waits for
+  `Goal set:` before it starts.
+- **Edits go through the scope hook** (#74): builders and the test-verifier change repo
+  files with Edit and Write, and list any bulk Bash transform in their report.
+
+## Upgrade notes
+- Stories written before this release have untagged criteria; the verifier reads each as
+  `[T]`, so nothing changes for them.
+- Optional `project.json` fields: `baseBranch` (default: `develop`, else `main`) and
+  `docsTest` (a command run from the repo root that checks the user docs; unset skips it).
+- A repo that lists one command for both tracks now sees the second run skipped.
+- Known limit: `/feat-ship <slug> <note>` can mis-read the slug. The run asks which feature
+  when `$1` has no folder.
+
+## Requirements
+Unchanged: Claude Code 2.1.295 or later; `bash` and `jq` on PATH.
+
 # Retro batch 3: builders and verifier use Edit/Write for repo files (2026-12-03)
 
 Issue #74
