@@ -20,12 +20,21 @@ WANT="${1:-all}"
 # when the caller's shell sits in a subdirectory.
 cd "$ROOT" || { echo "quality-gate: cannot cd to $ROOT" >&2; exit 1; }
 
+# Phase+command pairs already run in this invocation, one per line between newlines.
+# Two tracks that share a build file give `all` identical commands; each runs once.
+SEEN=$'\n'
+
 run_track() {
   t="$1"
   [ "$(jqr ".tracks.$t.enabled // false" "$PROJ")" = "true" ] || return 0
   for phase in typecheck lint test; do
     cmd="$(jqr ".tracks.$t.commands.$phase // \"\"" "$PROJ")"
     [ -z "$cmd" ] && { echo "── [$t] $phase: (none configured, skipped)"; continue; }
+    key="$phase"$'\t'"$cmd"
+    case "$SEEN" in
+      *$'\n'"$key"$'\n'*) echo "── [$t] $phase: (same command as an earlier track, not run again)"; continue ;;
+    esac
+    SEEN="$SEEN$key"$'\n'
     echo "── [$t] $phase: $cmd"
     if ! ( cd "$ROOT" && eval "$cmd" ); then echo "quality-gate: [$t] $phase FAILED" >&2; return 1; fi
   done

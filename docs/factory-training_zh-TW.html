@@ -254,7 +254,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </div>
     <div class="stage" data-n="08">
       <div class="row"><span class="cmdname">/feat-validate</span><span class="out">→ validation.md</span></div>
-      <p>validator 唯讀審查：驗收、安全、範圍、慣例。發現分級 🔴 Critical／🟠 Important／⚪ Minor，每條附 <code>path:line</code>。結尾另有 <b>Merge danger</b> 段落（one-way 或 two-way door、影響範圍），不列入上述分級、不會觸發修正；若是 one-way door 會再提醒你，合併前請放慢審查。乾淨 → 解除 <code>.active</code>，下一站 <code>/feat-docs</code> 產出使用者文件。</p>
+      <p>orchestrator 先把 <code>git status --short</code> 與對基準分支的 <code>git diff --stat</code> 貼進 validator 的 prompt（validator 沒有 shell，這樣它看到的是真實的檔案清單，含未追蹤檔）。validator 唯讀審查：驗收、安全、範圍、慣例。發現分級 🔴 Critical／🟠 Important／⚪ Minor，每條附 <code>path:line</code>。結尾另有 <b>Merge danger</b> 段落（one-way 或 two-way door、影響範圍），不列入上述分級、不會觸發修正；若是 one-way door 會再提醒你，合併前請放慢審查。乾淨 → 解除 <code>.active</code>，下一站 <code>/feat-docs</code> 產出使用者文件。</p>
     </div>
     <div class="stage loop" data-n="09">
       <div class="row"><span class="cmdname">/feat-fix</span><span class="badge red">有界迴圈</span><span class="out">retries ≤ loopMaxRetries(3)</span></div>
@@ -293,7 +293,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </tr>
     <tr>
       <td>Hooks<span class="path">.claude/hooks/*.sh（3 個）</span></td>
-      <td><code>scope-track.sh</code> 依 <code>.active</code> 硬擋越界寫入；<code>protect-secrets.sh</code> 擋 .env／金鑰的寫入與 commit；<code>quality-gate.sh</code> 依 manifest 跑 typecheck→lint→test。</td>
+      <td><code>scope-track.sh</code> 依 <code>.active</code> 硬擋越界寫入；<code>protect-secrets.sh</code> 擋 .env／金鑰的寫入與 commit；<code>quality-gate.sh</code> 依 manifest 跑 typecheck→lint→test，兩個 track 共用的同一條指令只跑一次。</td>
       <td>需要 <code>jq</code>；缺 jq 時 hooks fail-safe 放行並提示（＝強制沒開）。無 <code>.active</code> 時日常編輯永不受限。</td>
     </tr>
     <tr>
@@ -318,7 +318,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </tr>
     <tr>
       <td>記憶層<span class="path">.claude/factory/MEMORY.md</span></td>
-      <td>跨 feature 的長期記憶，只由 memory-distiller 寫入、由 /feat-research 開場讀取，其 General rules 與 <code>check pending</code> 條目由 validator 在每次 diff 檢查。條目必須可追溯到實際發生的事，硬上限 ~150 行。</td>
+      <td>跨 feature 的長期記憶，只由 memory-distiller 寫入、由 /feat-research 開場讀取（之後的步驟改用它寫進 research.md 的 Prior knowledge 區段），其 General rules 與 <code>check pending</code> 條目由 validator 在每次 diff 檢查。條目必須可追溯到實際發生的事，硬上限 ~150 行。</td>
       <td>放在 repo 裡、進版本控制——<b>記憶的 diff 要像程式碼一樣 review</b>，壞記憶的複利跟好記憶一樣快。</td>
     </tr>
   </table>

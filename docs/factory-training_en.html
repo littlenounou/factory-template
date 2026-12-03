@@ -253,7 +253,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </div>
     <div class="stage" data-n="08">
       <div class="row"><span class="cmdname">/feat-validate</span><span class="out">→ validation.md</span></div>
-      <p>The validator reviews read-only: acceptance, security, scope, conventions. Findings are graded 🔴 Critical / 🟠 Important / ⚪ Minor, each with <code>path:line</code>. A closing <b>Merge danger</b> note (one-way or two-way door, blast radius) sits outside that scale: it never triggers a fix, and a one-way door is repeated to you so the merge gets a slower review. Clean → <code>.active</code> is removed; next stop is <code>/feat-docs</code> for user-facing documentation.</p>
+      <p>The orchestrator first pastes <code>git status --short</code> and <code>git diff --stat</code> against the base branch into the validator's prompt (the validator has no shell, so it reviews the real file list, untracked files included). The validator reviews read-only: acceptance, security, scope, conventions. Findings are graded 🔴 Critical / 🟠 Important / ⚪ Minor, each with <code>path:line</code>. A closing <b>Merge danger</b> note (one-way or two-way door, blast radius) sits outside that scale: it never triggers a fix, and a one-way door is repeated to you so the merge gets a slower review. Clean → <code>.active</code> is removed; next stop is <code>/feat-docs</code> for user-facing documentation.</p>
     </div>
     <div class="stage loop" data-n="09">
       <div class="row"><span class="cmdname">/feat-fix</span><span class="badge red">bounded loop</span><span class="out">retries ≤ loopMaxRetries(3)</span></div>
@@ -292,7 +292,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </tr>
     <tr>
       <td>Hooks<span class="path">.claude/hooks/*.sh (3 files)</span></td>
-      <td><code>scope-track.sh</code> hard-blocks out-of-scope writes per <code>.active</code>; <code>protect-secrets.sh</code> blocks writing/committing .env and key files; <code>quality-gate.sh</code> runs typecheck→lint→test per the manifest.</td>
+      <td><code>scope-track.sh</code> hard-blocks out-of-scope writes per <code>.active</code>; <code>protect-secrets.sh</code> blocks writing/committing .env and key files; <code>quality-gate.sh</code> runs typecheck→lint→test per the manifest, and runs a command that two tracks share only once.</td>
       <td>Requires <code>jq</code>; without it hooks fail safe (allow) with a notice — i.e. enforcement is OFF. With no <code>.active</code> file, normal editing is never blocked.</td>
     </tr>
     <tr>
@@ -317,7 +317,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </tr>
     <tr>
       <td>Memory layer<span class="path">.claude/factory/MEMORY.md</span></td>
-      <td>Cross-feature long-term memory, written only by the memory-distiller, read by /feat-research at the start of every feature, and its General rules and <code>check pending</code> entries checked by the validator on every diff. Every entry must trace to something that actually happened; hard cap ~150 lines.</td>
+      <td>Cross-feature long-term memory, written only by the memory-distiller, read by /feat-research at the start of every feature (later steps use the Prior knowledge section it writes into research.md), and its General rules and <code>check pending</code> entries checked by the validator on every diff. Every entry must trace to something that actually happened; hard cap ~150 lines.</td>
       <td>Lives in the repo, under version control — <b>review memory diffs like code</b>: bad memory compounds exactly as fast as good memory.</td>
     </tr>
   </table>

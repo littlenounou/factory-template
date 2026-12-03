@@ -1,7 +1,7 @@
 ---
 name: story-writer
 description: Turns a raw feature idea plus codebase research into a reviewable user story with testable acceptance criteria. Use as the first authoring step of the feature factory, before any code.
-tools: Read, Write, Grep, Glob
+tools: Read, Edit, Write, Grep, Glob
 # Routing: authoring task, runs on Sonnet; the orchestrating session keeps its own model (chosen with /model).
 model: sonnet
 ---
