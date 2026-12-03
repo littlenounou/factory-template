@@ -39,7 +39,7 @@ research 裡定案。沒有 `state.json`、不動 `.active`,feature 進行中也
 /feat-new <slug> "描述"        → idea.md
 /feat-research <slug>          → research.md(先讀 MEMORY.md 帶入 Prior knowledge)
 /feat-grill <slug>             → decisions.md  ⏸ 逐輪次訪談(/feat-story 的前置關卡)
-/feat-story <slug>             → story.md      ⏸ 人工核准才繼續
+/feat-story <slug>             → story.md      ⏸ 人工核准(確認每條標準的 [T]/[M]/[D] 標註)
 /feat-spec <slug>              → brief.md      ⏸ 人工核准才繼續
 /feat-backend <slug>           → 程式碼 + backend-summary.md(該 track 啟用才跑)
 /feat-frontend <slug>          → UI(消費契約,缺什麼回報缺口、不發明 endpoint)
@@ -51,7 +51,7 @@ research 裡定案。沒有 `state.json`、不動 `.active`,feature 進行中也
   觸頂 → blocked → distill → 人工處理 → /feat-unblock(重置 retries)
 
 /feat-unblock <slug>           → `blocked` 之後:人工授權復工(重置 retries)
-/feat-docs <slug>              → 使用者文件:README + docsDir 指南(英文→繁中,Mermaid)
+/feat-docs <slug>              → 使用者文件:README + docsDir 指南(英文→繁中,Mermaid);有設 docsTest 就執行
 /feat-distill <slug>           → 收尾:教訓入 MEMORY.md(失敗也要蒸餾);
                                  機械性教訓會變成建議的 lint/hook 檢查,由你加上
 /feat-status <slug>            → 隨時查進度(feature 或 epic 皆可)

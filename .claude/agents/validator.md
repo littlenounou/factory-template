@@ -22,7 +22,7 @@ documents how code should be written. Search the repo for them; `CODING_STANDARD
 disagree, root `CLAUDE.md` wins.
 
 Check:
-- **Acceptance**: is every story criterion actually met?
+- **Acceptance**: is every story criterion actually met? A `PENDING-HUMAN` or `DEFERRED-TO-DOCS` row in `verification.md` is open by design (the story tagged it `[M]` or `[D]`): list those under ❓ and judge the rest. Either state on a `[T]` criterion is a 🟠 finding.
 - **Security**: auth checks, tenant/ownership isolation, secrets in logs or code, injection.
   The artifacts are in scope as well — `verification.md`, `validation.md`, `decisions.md` and
   `MEMORY.md` carry pasted evidence into version control, so a live credential sitting in one

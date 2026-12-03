@@ -15,7 +15,7 @@ Inputs (read these files; do not assume):
 
 Produce ONE file: `<artifactsDir>/<slug>/story.md`, with exactly these sections:
 1. **User story** — "As a [role], I want [behaviour], so that [outcome]."
-2. **Acceptance criteria** — numbered, each independently *testable* (a human or a test can check pass/fail). No vague verbs.
+2. **Acceptance criteria** — numbered, each independently *testable* (a human or a test can check pass/fail). No vague verbs. Tag each with how it is verified: `[T]` an automated test (the default), `[M]` a human-run check no test can reach (a run in the real environment, say), `[D]` a part of the user-facing docs that `/feat-docs` writes. Tag `[M]` or `[D]` only when a test cannot decide the criterion; the human approving the story sees the tags.
 3. **Edge cases** — boundary/error conditions worth handling.
 4. **Out of scope** — what this feature explicitly does NOT do.
 5. **Open questions** — anything needing a human decision. If there are none, write "None".

@@ -230,7 +230,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </div>
     <div class="stage gate" data-n="">
       <div class="row"><span class="cmdname">/feat-story</span><span class="badge human">⏸ 人工核准</span><span class="out">→ story.md</span></div>
-      <p>story-writer 產出使用者故事＋可測試的驗收標準。<b>你必須親自看過並核准</b>，產線才會繼續——這是第一道判斷閘門。</p>
+      <p>story-writer 產出使用者故事＋可測試的驗收標準，每條標註 <code>[T]</code> 自動化測試、<code>[M]</code> 人工執行的檢查或 <code>[D]</code> 由文件負責。<b>你必須親自看過並核准</b>，產線才會繼續——這是第一道判斷閘門。</p>
     </div>
     <div class="stage gate" data-n="">
       <div class="row"><span class="cmdname">/feat-spec</span><span class="badge human">⏸ 人工核准</span><span class="out">→ brief.md</span></div>
@@ -246,11 +246,11 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
     </div>
     <div class="stage" data-n="06">
       <div class="row"><span class="cmdname">/feat-ship</span><span class="badge opt">選用</span><span class="out">搭配 /goal</span></div>
-      <p>把 07→09 的機械循環交給 <code>/goal</code> 自動收斂：指令會印出一條精確的 goal 條件讓你貼上，獨立評估者（預設 Haiku）逐回合判定是否達標。不想用就照舊手動跑 07→09。</p>
+      <p>把 07→09 的機械循環交給 <code>/goal</code> 自動收斂：指令會印出一條精確的 goal 條件讓你貼上，獨立評估者（預設 Haiku）逐回合判定是否達標。goal 依 story 的標註接受 <code>PENDING-HUMAN</code>（事後由你執行的 <code>[M]</code> 標準）與 <code>DEFERRED-TO-DOCS</code>（由 <code>/feat-docs</code> 結案的 <code>[D]</code> 標準），所以含這類標準的 feature 也能收斂。不想用就照舊手動跑 07→09。</p>
     </div>
     <div class="stage" data-n="07">
       <div class="row"><span class="cmdname">/feat-verify</span><span class="out">→ verification.md</span></div>
-      <p>test-verifier 從 story 的每條驗收標準寫驗收測試並執行，逐條記 pass／fail。寫不出會失敗的測試 = 不准寫。</p>
+      <p>test-verifier 從 story 的每條驗收標準寫驗收測試並執行，對 <code>[T]</code> 標準逐條記 pass／fail（<code>[M]</code> 記為 <code>PENDING-HUMAN</code>、<code>[D]</code> 記為 <code>DEFERRED-TO-DOCS</code>；這兩種狀態只由已核准 story 的標註決定）。寫不出會失敗的測試 = 不准寫。</p>
     </div>
     <div class="stage" data-n="08">
       <div class="row"><span class="cmdname">/feat-validate</span><span class="out">→ validation.md</span></div>
@@ -266,7 +266,7 @@ footer{margin-top:70px;border-top:3px solid var(--ink)}
   <div class="line" style="margin-top:26px">
     <div class="stage" data-n="10">
       <div class="row"><span class="cmdname">/feat-docs</span><span class="out">→ README + docs/（EN → zh-TW）</span></div>
-      <p>doc-writer 依「實際做出來的東西」撰寫使用者文件：更新 README、在 docsDir 下產出使用／範例指南（含 Mermaid 圖），先英文、再 <code>_zh-TW</code> 翻譯，兩版頂部皆有語言切換連結。hook 限制它只能寫 docsDir 與根目錄 README。</p>
+      <p>doc-writer 依「實際做出來的東西」撰寫使用者文件：更新 README、在 docsDir 下產出使用／範例指南（含 Mermaid 圖），先英文、再 <code>_zh-TW</code> 翻譯，兩版頂部皆有語言切換連結。hook 限制它只能寫 docsDir 與根目錄 README。之後由 orchestrator 執行選用的 <code>docsTest</code>（釘住文件用字的測試），並在 <code>verification.md</code> 結案 <code>[D]</code> 標準。</p>
     </div>
     <div class="stage" data-n="11">
       <div class="row"><span class="cmdname">/feat-distill</span><span class="out">→ MEMORY.md 更新</span></div>
