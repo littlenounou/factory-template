@@ -225,6 +225,22 @@ was dropped.
     write target.
   - The distiller, spec-writer and story-writer gain `Edit`. A whole-file rewrite of
     `MEMORY.md` forced the orchestrator to diff it by hand to prove no entry was lost.
+- **Retro-driven efficiency pass, batch 2 (2026-12).** `/feat-ship` could not converge on a
+  story with a criterion no agent can run (a run in the real environment) or one the docs
+  step owns, because the printed goal required every criterion to pass. Five of the eight
+  reports saw it; each cost a refused goal and a second full gate, or dozens of stop-hook
+  re-prompts.
+  - The story tags each criterion `[T]`, `[M]` or `[D]`. The tag is set in the story, which
+    a human approves at the ⏸ gate, and only the tag can make a row `PENDING-HUMAN` or
+    `DEFERRED-TO-DOCS`. A builder or verifier therefore cannot close the goal by relabelling
+    a criterion it failed to meet (Rule 7), and either state on a `[T]` row is a 🟠 finding.
+  - `/feat-docs` closes the `[D]` rows after the doc-writer, which has no shell by design
+    (scope `userdocs`). The orchestrator runs the optional `docsTest`, because a docs test
+    that pins prose is how a wording change fails a gate. It is a manifest field and not the
+    track's test command: the full suite takes minutes, and the pinning tests are a small
+    subset.
+  - A goal line pasted as text is not a set goal, so step 2 waits for `Goal set:`. Words
+    after the slug are a note to the run.
 - **References.** Motivated by 0xCodez's self-improving-agent thread
   (https://x.com/0xCodez/status/2065089060104720776) and its BlockTempo zh-TW translation
   (https://www.blocktempo.com/self-improving-agent-fable-5-2/). Inspiration, not

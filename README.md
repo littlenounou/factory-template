@@ -58,8 +58,11 @@ only pins `*.sh` to LF; the repo's root `.gitattributes` is never touched.
    imported — leave them unlisted.
 2. Open Claude Code in the repo and run `/feat-init` (detects stack or asks; writes
    `project.json` including `docsDir`; does NOT scaffold code).
-3. Confirm the manifest. One optional field is never written for you: `baseBranch` is the
-   branch `/feat-validate` diffs against (default: `develop` when it exists, else `main`).
+3. Confirm the manifest. Two optional fields are never written for you: `baseBranch` is the
+   branch `/feat-validate` diffs against (default: `develop` when it exists, else `main`);
+   `docsTest` is a command, run from the repo root, that checks the user docs (for example
+   the tests that pin their wording): `/feat-docs` runs it after the doc-writer and skips it
+   when unset.
 
 ## Run a feature
 ```

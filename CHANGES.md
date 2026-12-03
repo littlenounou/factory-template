@@ -1,3 +1,54 @@
+# Retro batch 2: /feat-ship converges on human-run and docs-owned criteria, /feat-docs runs the docs test (2026-12-03)
+
+Issue #73
+
+Second of three batches from the same eight `/feat-retro` reports (#72, #73, #74). Five of
+them recorded `/feat-ship` stalling or being refused on a story that has a criterion no
+agent can run, or one the docs step owns; several recorded a docs test going red unseen.
+
+## Modified
+- `.claude/agents/story-writer.md`: each acceptance criterion is tagged `[T]` (automated
+  test, the default), `[M]` (human-run check) or `[D]` (part of the user-facing docs).
+  `feat-story.md` asks the human to check the tags at the ⏸ gate.
+- `.claude/agents/test-verifier.md`, `.claude/commands/feat-verify.md`: `verification.md`
+  records `PASS` or `FAIL` for `[T]` criteria, `PENDING-HUMAN` for `[M]` and
+  `DEFERRED-TO-DOCS` for `[D]`. Only the story's tag assigns those two states.
+- `.claude/agents/validator.md`: those two rows are open by design and reported under ❓;
+  either state on a `[T]` criterion is a 🟠 finding.
+- `.claude/commands/feat-ship.md`: goal condition (1) accepts `PENDING-HUMAN` and
+  `DEFERRED-TO-DOCS` as story.md tags them, with no `FAIL`. Step 2 starts only after the
+  transcript shows `Goal set:`. Words after the slug are a note; a `$1` with no folder makes
+  the run ask which feature. The close-out lists the `PENDING-HUMAN` criteria.
+- `.claude/commands/feat-docs.md`: after the doc-writer, the orchestrator runs `docsTest`
+  (a red result goes back to the doc-writer once) and closes the `[D]` rows in
+  `verification.md` with evidence.
+- `README.md`, `docs/README_zh-TW.md`, both training pages, both cheatsheets and
+  `CLAUDE-rationale.md` describe the tags, the goal and the docs step.
+
+## Added
+- Optional `project.json` field `docsTest`: a command run from the repo root that checks the
+  user docs. Unset means `/feat-docs` prints `docs test: (none configured, skipped)`.
+  `/feat-init` does not write it and `project.example.json` is unchanged.
+
+## Decisions (grilled with the maintainer)
+- **Only the approved story assigns `PENDING-HUMAN` and `DEFERRED-TO-DOCS`.** A builder or
+  verifier cannot close the goal by relabelling a criterion.
+- **`docsTest` is a new optional field.** The track's full test command was rejected as too
+  slow, and doing nothing leaves docs tests red until the next gate.
+- **The vocabulary lands together** with the goal condition, so the story, the verification
+  record and the goal agree.
+- Not changed: the doc-writer keeps its toolset (no shell). Whether the slug expansion bug
+  seen in one report comes from the command parser is unconfirmed; the note rule and the
+  missing-folder check handle it either way.
+
+## Upgrade notes
+- Stories written before this change have untagged criteria; the verifier reads an untagged
+  criterion as `[T]`, so nothing changes for them.
+- A repo with docs tests sets `"docsTest": "<command>"` in `project.json`.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch, including the EN/zh-TW structure check.
+
 # Retro batch 1: one gate run per shared command, narrower MEMORY reads, validator sees the diff (2026-12-03)
 
 Issue #72
