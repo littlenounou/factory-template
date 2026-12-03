@@ -241,6 +241,12 @@ was dropped.
     subset.
   - A goal line pasted as text is not a set goal, so step 2 waits for `Goal set:`. Words
     after the slug are a note to the run.
+- **Retro-driven efficiency pass, batch 3 (2026-12).** Builders and the verifier hold `Bash`
+  for builds, tests and git. In the reports, some edits reached repo files through Bash
+  (`sed -i`, heredocs), which skips the scope hook that watches `Edit` and `Write`. Each
+  agent now states the split once in positive form. A tool-list change was rejected: the
+  agents need `Bash`, and a bulk transform is sometimes the right tool, so it stays allowed
+  and is listed in the report where the human reads it.
 - **References.** Motivated by 0xCodez's self-improving-agent thread
   (https://x.com/0xCodez/status/2065089060104720776) and its BlockTempo zh-TW translation
   (https://www.blocktempo.com/self-improving-agent-fable-5-2/). Inspiration, not
