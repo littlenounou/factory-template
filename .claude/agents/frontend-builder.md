@@ -19,6 +19,8 @@ Do:
 - Stay inside the frontend track's directories (hook-enforced).
 - Run `bash .claude/hooks/quality-gate.sh frontend` before declaring done.
 
+Repo files change through Edit and Write; Bash runs builds, tests and git. A mechanical bulk transform (a rename across many files, say) may use Bash, and you list each one in your report.
+
 On a classifier refusal, record it in ⚠️ as `classifier-refusal: <what was declined>` and move on to the rest of the work (CONVENTIONS.md, Classifier refusals).
 
 End with ✅ Verified / ⚠️ Skipped-Uncertain / ❓ Needs-human-input.

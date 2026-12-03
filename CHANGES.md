@@ -1,3 +1,26 @@
+# Retro batch 3: builders and verifier use Edit/Write for repo files (2026-12-03)
+
+Issue #74
+
+Last of three batches from the same eight `/feat-retro` reports (#72, #73, #74).
+
+## Modified
+- `.claude/agents/backend-builder.md`, `frontend-builder.md`, `test-verifier.md`: one line
+  stating that repo files change through Edit and Write, Bash runs builds, tests and git,
+  and a mechanical bulk transform may use Bash and is listed in the report.
+- `.claude/factory/CLAUDE-rationale.md`: the reasoning.
+
+## Decisions (grilled with the maintainer)
+- **Wording, not a tool-list change.** The agents need `Bash`, and the scope hook only sees
+  `Edit` and `Write`; the line steers routine edits to the tools the hook checks.
+- Bulk transforms stay allowed and are reported, so the human can see them.
+
+## Upgrade notes
+- None. Copy the three agent files.
+
+## Verified
+- `bash tests/run-all.sh` passes on the branch.
+
 # Retro batch 2: /feat-ship converges on human-run and docs-owned criteria, /feat-docs runs the docs test (2026-12-03)
 
 Issue #73
